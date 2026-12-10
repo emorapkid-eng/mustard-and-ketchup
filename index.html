@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mustard &amp; Ketchup (M&amp;K) — Fast Food, Bold Flavour, Irresistible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Floating Pill Navbar -->
+  <header class="site-nav-wrap">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#hero" class="nav-brand">
+        <img src="assets/images/logo.jpg" alt="Mustard &amp; Ketchup Logo" class="nav-logo-img" />
+        <span class="nav-brand-text">M&amp;K</span>
+      </a>
+      <div class="nav-links">
+        <a href="#hero" class="nav-link active" data-section="hero">HOME</a>
+        <a href="#set-table" class="nav-link" data-section="set-table">ONLINE ORDER</a>
+        <a href="#reel" class="nav-link" data-section="reel">IRRESISTIBLE</a>
+        <a href="#menu-book" class="nav-link" data-section="menu-book">MENU</a>
+        <a href="#kitchen" class="nav-link" data-section="kitchen">DEALS</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-outline-pill" id="openCartBtn">🛒 CART (<span id="navCartCount">0</span>)</button>
+        <button type="button" class="btn-outline-pill" id="open3dModalBtn">BOOK IN 3D</button>
+        <button type="button" class="btn-mustard-pill" id="headerOrderNowBtn">
+          <span>ORDER NOW</span>
+          <span class="pill-arrow">→</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 1. HERO: ROTATING TABLE -->
+  <section id="hero" class="hero-section">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow-row">
+          <span class="eyebrow-line"></span>
+          <span class="hero-brand-sub">MUSTARD &amp; KETCHUP · GULISTAN-E-JOHAR</span>
+        </div>
+        <div class="hero-counter-row">
+          <span id="heroIndex">01</span> / 08
+          <span class="counter-dash"></span>
+          <span id="heroCategory">BURGERS</span>
+        </div>
+        <h1 class="hero-title">
+          <span id="heroTitleMain" class="hero-title-white">GOLDEN BRIOCHE</span>
+          <span id="heroTitleSub" class="hero-title-gold">CRISPY BURGER</span>
+        </h1>
+        <p id="heroDesc" class="hero-desc"></p>
+        <div class="hero-price-row">
+          <span class="veg-dot nonveg" aria-hidden="true"><span></span></span>
+          <span id="heroPrice" class="hero-price">Rs. 480</span>
+          <button type="button" id="viewDishBtn" class="btn-white-pill">VIEW THE DISH →</button>
+          <button type="button" id="heroAddToCartBtn" class="btn-mustard-pill">+ ADD TO CART</button>
+        </div>
+
+        <div class="hero-controls">
+          <button type="button" id="heroPrev" class="circle-arrow-btn" aria-label="Previous dish">←</button>
+          <div class="hero-dots" id="heroDots"></div>
+          <button type="button" id="heroNext" class="circle-arrow-btn" aria-label="Next dish">→</button>
+        </div>
+        <p class="hero-hint">
+          <span class="hint-dot"></span> DRAG THE TABLE · TAP THE DISH TO SEE WHAT'S INSIDE
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-table-stage" id="heroTableStage">
+          <div class="hero-table-linen" id="heroTable">
+            <!-- Curved rotating ring text -->
+            <svg class="table-ring-svg" viewBox="0 0 500 500" aria-hidden="true">
+              <defs>
+                <path id="tableRingPath" d="M 250, 250 m -145, 0 a 145,145 0 1,1 290,0 a 145,145 0 1,1 -290,0" />
+              </defs>
+              <text class="table-ring-text">
+                <textPath href="#tableRingPath" startOffset="0%">
+                  BOLD FLAVOUR • MUSTARD &amp; KETCHUP • IRRESISTIBLE • FAST FOOD •
+                </textPath>
+              </text>
+            </svg>
+            <div class="table-center-logo">
+              <img src="assets/images/logo.jpg" alt="M&amp;K Emblem" />
+            </div>
+            <!-- 8 Dish plates injected by JS -->
+            <div id="heroPlatesRing" class="hero-plates-ring"></div>
+          </div>
+
+          <!-- Active dish highlight ring & flying ingredients burst -->
+          <div class="active-plate-halo" id="activePlateHalo"></div>
+          <div class="ingredients-burst" id="ingredientsBurst" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Open Status Pill (far right corner) -->
+    <div class="open-now-pill" id="openNowPill">
+      <span class="status-dot"></span>
+      <span id="openNowText">OPEN NOW · UNTIL 02:00 AM</span>
+    </div>
+
+    <!-- Bottom Crimson Marquee -->
+    <div class="marquee-bar">
+      <div class="marquee-track" id="heroMarquee"></div>
+    </div>
+  </section>
+
+  <!-- 2. SET YOUR OWN TABLE -->
+  <section id="set-table" class="set-table-section">
+    <div class="set-table-grid">
+      <!-- Left: Interactive Round Table -->
+      <div class="set-table-visual">
+        <div class="custom-table-rim" id="customTableRim">
+          <div class="custom-table-linen" id="customTableSurface">
+            <div class="custom-table-empty" id="customTableEmpty">
+              <span>Tap <strong>+</strong> on any dish to set your table</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Dish Tabs & List -->
+      <div class="set-table-menu">
+        <h2 class="section-title-crimson">SET YOUR OWN<br />TABLE</h2>
+        <div class="category-tabs" id="tableCategoryTabs"></div>
+        <div class="table-dish-list" id="tableDishList"></div>
+      </div>
+
+      <!-- Right: Sticky Live Ticket -->
+      <aside class="your-table-ticket" aria-label="Your table pre-order">
+        <div class="ticket-header">
+          <div>
+            <div class="ticket-count" id="ticketCount">— 0 ITEMS</div>
+            <div class="ticket-title">YOUR TABLE</div>
+          </div>
+          <button type="button" id="clearTableBtn" class="clear-table-btn">CLEAR TABLE</button>
+        </div>
+        <div class="ticket-items" id="ticketItems">
+          <p class="ticket-empty-msg">No dishes placed yet. Tap + to add.</p>
+        </div>
+        <div class="ticket-footer">
+          <div class="ticket-total-row">
+            <span>TOTAL</span>
+            <span id="ticketTotal" class="ticket-total-amount">Rs. 0</span>
+          </div>
+          <button type="button" id="orderWithBookingBtn" class="btn-mustard-full">
+            <span>ORDER WITH MY BOOKING</span>
+            <span class="pill-arrow">→</span>
+          </button>
+          <button type="button" id="tableToWhatsappBtn" class="btn-whatsapp-full">
+            <span>ORDER ONLINE ON WHATSAPP</span>
+            <span class="pill-arrow">→</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. THE KITCHEN & COMBOS -->
+  <section id="kitchen" class="kitchen-section">
+    <div class="kitchen-banner">
+      <img src="assets/images/header-banner.jpg" alt="Mustard &amp; Ketchup Kitchen &amp; Signature Dishes" class="kitchen-banner-img" />
+      <div class="kitchen-banner-overlay"></div>
+      <div class="kitchen-banner-content">
+        <div class="kitchen-eyebrow"><span class="eyebrow-line"></span> THE KITCHEN</div>
+        <h2 class="kitchen-headline">
+          BOLD FLAVOUR, CRISPY CRUNCH,<br />
+          <span class="text-gold">HONEST</span> INGREDIENTS
+        </h2>
+        <p class="kitchen-sub">
+          No shortcuts. Golden saffron brioche, 24-hour marinated crispy chicken, and house mustard &amp; ketchup sauces — cooked fresh to order in Gulistan-e-Johar.
+        </p>
+        <a href="#menu-book" class="btn-dark-pill">SEE THE MENU →</a>
+        <div class="kitchen-live-tag">01 · FRESHLY FRIED TO ORDER · KARACHI</div>
+      </div>
+    </div>
+
+    <div class="combos-grid" id="combosGrid"></div>
+  </section>
+
+  <!-- 4. DINING AT MUSTARD & KETCHUP (EXPANDING STRIPS) -->
+  <section id="dining" class="dining-section">
+    <div class="section-header-center">
+      <div class="eyebrow-center"><span></span> FOOD &amp; VIBES <span></span></div>
+      <h2 class="section-title-crimson-lg">DINING AT MUSTARD &amp; KETCHUP</h2>
+      <p class="section-sub-center">A focused fast-food kitchen: bold plates built around golden crunch and signature sauces.</p>
+    </div>
+    <div class="dining-strips" id="diningStrips"></div>
+  </section>
+
+  <!-- 5. SAUCES & SHAKES REEL + JELLY RIBBON -->
+  <section id="reel" class="reel-section">
+    <!-- Interactive SVG Jelly Ribbon -->
+    <div class="jelly-ribbon-wrap" id="jellyRibbonWrap">
+      <svg id="jellyRibbonSvg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path id="jellyRibbonBgPath" d="M-40,60 Q360,20 720,60 T1480,60" fill="none" stroke="#6b1015" stroke-width="58" />
+        <path id="jellyRibbonTextPath" d="M-40,66 Q360,26 720,66 T1480,66" fill="none" />
+        <text class="jelly-ribbon-text">
+          <textPath id="jellyTextPathEl" href="#jellyRibbonTextPath" startOffset="0%">
+            ZINGER BURGER ♦ BEEF SMASH ♦ CLUB SANDWICH ♦ QUARTER BROAST ♦ LOADED FRIES ♦ ZINGER WRAP DEAL ♦ FAMILY DEAL 1 ♦
+          </textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="reel-pin-spacer" id="reelPinSpacer">
+      <div class="reel-sticky" id="reelSticky">
+        <div class="reel-headline-wrap">
+          <div class="reel-typing-line">
+            <span id="typingWord" class="typing-word">Wildly</span><span class="typing-cursor">|</span>
+          </div>
+          <div class="reel-big-word">IRRESISTIBLE.</div>
+        </div>
+
+        <div class="reel-viewport">
+          <div class="reel-track" id="reelTrack"></div>
+        </div>
+
+        <div class="reel-progress-bar">
+          <span>SCROLL →</span>
+          <div class="reel-progress-track">
+            <div class="reel-progress-fill" id="reelProgressFill"></div>
+          </div>
+          <span id="reelCounter">01 / 08</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OFFERS SLIDER -->
+  <section id="offers" class="offers-section">
+    <div class="offer-card-wrap">
+      <button type="button" id="offerPrev" class="offer-arrow left" aria-label="Previous offer">‹</button>
+      <div class="offer-card" id="offerCard">
+        <div class="offer-sunburst"></div>
+        <div class="offer-left">
+          <div class="offer-brand-mini">MUSTARD &amp; KETCHUP<span>GULISTAN-E-JOHAR</span></div>
+          <div id="offerEyebrow" class="offer-script">Weekend Special</div>
+          <h3 class="offer-title">
+            <span id="offerTitleMain" class="offer-title-white">GOLDEN BRIOCHE</span>
+            <span id="offerTitleGold" class="offer-title-gold">CRUNCH FEAST</span>
+          </h3>
+          <div id="offerSub" class="offer-sub-pill">Friday to Sunday · Dine-in &amp; Takeaway</div>
+          <div class="offer-cta-row">
+            <button type="button" id="offerOrderBtn" class="btn-mustard-pill">ADD DEAL TO CART →</button>
+            <div class="offer-delivery"><span>FAST</span><small>WhatsApp / GoLootlo / foodpanda</small></div>
+          </div>
+        </div>
+        <div class="offer-right">
+          <div class="offer-plate-ring">
+            <img id="offerImg" src="assets/images/dish-burger.jpg" alt="Offer dish" />
+          </div>
+          <div class="offer-badge">
+            <span>UP TO</span>
+            <strong id="offerSave">SAVE 30%</strong>
+            <span>OFF</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="offerNext" class="offer-arrow right" aria-label="Next offer">›</button>
+      <div class="offer-dots" id="offerDots"></div>
+    </div>
+  </section>
+
+  <!-- 7. THE MENU — 3D PAGE-TURNING BOOK -->
+  <section id="menu-book" class="menu-book-section">
+    <div class="menu-book-spacer" id="menuBookSpacer">
+      <div class="menu-book-sticky">
+        <div class="section-header-center">
+          <div class="eyebrow-center"><span></span> THE MENU <span></span></div>
+          <h2 class="section-title-crimson-lg">OPEN THE <span class="text-gold">BOOK</span></h2>
+        </div>
+
+        <div class="book-stage" id="bookStage">
+          <div class="book-container" id="bookContainer">
+            <!-- Leaves injected by JS -->
+          </div>
+        </div>
+
+        <div class="book-controls">
+          <button type="button" id="bookPrevBtn" class="circle-arrow-btn crimson">←</button>
+          <div class="chapter-chips" id="chapterChips"></div>
+          <button type="button" id="bookNextBtn" class="circle-arrow-btn crimson">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CRUNCH & SAUCE — DUAL STATION DRAG WIPE -->
+  <section id="crunch-sauce" class="wipe-section">
+    <div class="wipe-bg-marquee" aria-hidden="true">
+      <div class="wipe-bg-track">CRUNCH &amp; SAUCE · GOLDEN BRIOCHE · CRISPY CHICKEN · M&amp;K · CRUNCH &amp; SAUCE · GOLDEN BRIOCHE ·</div>
+    </div>
+
+    <div class="wipe-frame" id="wipeFrame">
+      <!-- Right / Base Layer: Sauce & Club -->
+      <div class="wipe-layer wipe-base">
+        <img src="assets/images/dish-sandwich.jpg" alt="Loaded Club Sandwich &amp; House Sauce" />
+        <div class="wipe-overlay"></div>
+        <div class="wipe-label-right">
+          <span class="wipe-num">03</span>
+          <div class="wipe-big">SAUCE</div>
+          <div class="wipe-cap">MUSTARD &amp; KETCHUP, BOLD &amp; CREAMY</div>
+        </div>
+      </div>
+
+      <!-- Left / Clipped Layer: Crunch & Burger -->
+      <div class="wipe-layer wipe-top" id="wipeTopLayer">
+        <img src="assets/images/dish-burger.jpg" alt="Golden Brioche Crispy Burger" />
+        <div class="wipe-overlay"></div>
+        <div class="wipe-label-left">
+          <span class="wipe-num">02</span>
+          <div class="wipe-big">CRUNCH</div>
+          <div class="wipe-cap">GOLDEN FRY AT 180°C</div>
+        </div>
+      </div>
+
+      <!-- Center Content -->
+      <div class="wipe-center-copy">
+        <h3>TWO CRAVINGS.<br /><span class="text-gold">ONE KITCHEN.</span></h3>
+        <p>Drag to compare our golden crunch &amp; signature M&amp;K sauces.</p>
+        <a href="#booking" class="btn-mustard-pill">BOOK A RESERVATION →</a>
+      </div>
+
+      <!-- Pick your seat in 3D card -->
+      <div class="wipe-3d-card">
+        <span class="wipe-3d-eyebrow">OPEN DAILY · 12 PM – 2 AM</span>
+        <strong>Pick your seat in 3D</strong>
+        <button type="button" id="wipeOpen3dBtn" class="btn-white-pill sm">EXPLORE THE VENUE →</button>
+      </div>
+
+      <!-- Draggable Divider Handle -->
+      <div class="wipe-divider" id="wipeDivider">
+        <div class="wipe-handle">← →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. EVERY NIGHT HAS A MOOD -->
+  <section id="nights" class="nights-section">
+    <div class="nights-card">
+      <div class="nights-header">
+        <span class="nights-eyebrow">AT M&amp;K THIS WEEK</span>
+        <h2 class="nights-title">EVERY NIGHT HAS A MOOD.</h2>
+      </div>
+      <div class="nights-marquee-wrap" id="nightsMarqueeWrap">
+        <div class="nights-track" id="nightsTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. BOOKING CARD -->
+  <section id="booking" class="booking-section">
+    <div class="booking-card">
+      <div class="booking-left">
+        <div class="booking-eyebrow">RESERVATIONS &amp; PRE-ORDER</div>
+        <h2 class="booking-title">BOOK A <span class="text-gold">TABLE</span></h2>
+
+        <div id="bookingPreorderBanner" class="booking-preorder-banner hidden"></div>
+
+        <div class="booking-field">
+          <label>1. PICK A DATE</label>
+          <div class="chip-row" id="dateChips"></div>
+        </div>
+
+        <div class="booking-field">
+          <label>2. PICK A TIME</label>
+          <div class="chip-row" id="timeChips"></div>
+        </div>
+
+        <div class="booking-field">
+          <label>3. CHOOSE YOUR ZONE</label>
+          <div class="zone-grid" id="zoneChips"></div>
+        </div>
+
+        <div class="booking-row-2">
+          <div class="booking-field">
+            <label>4. GUESTS</label>
+            <div class="stepper">
+              <button type="button" id="guestsMinus">−</button>
+              <span id="guestsCount">2</span>
+              <button type="button" id="guestsPlus">+</button>
+            </div>
+          </div>
+          <div class="booking-field">
+            <label for="guestName">YOUR NAME</label>
+            <input type="text" id="guestName" placeholder="e.g. Hamza Khan" />
+          </div>
+          <div class="booking-field">
+            <label for="guestPhone">PHONE</label>
+            <input type="tel" id="guestPhone" placeholder="03XX-XXXXXXX" />
+          </div>
+        </div>
+
+        <div class="booking-actions">
+          <button type="button" id="submitBookingBtn" class="btn-mustard-pill lg">REQUEST MY TABLE →</button>
+          <button type="button" id="booking3dBtn" class="btn-outline-dark lg">BOOK IN 3D VIEW</button>
+        </div>
+        <p id="bookingError" class="booking-error"></p>
+      </div>
+
+      <div class="booking-right">
+        <div class="booking-photo-panel">
+          <img id="bookingZoneImg" src="assets/images/dish-burger.jpg" alt="Mustard &amp; Ketchup Seating" />
+          <div class="booking-photo-overlay"></div>
+          <div class="live-booking-ticket" id="liveBookingTicket">
+            <div class="ticket-stamp" id="ticketStamp">REQUESTED</div>
+            <div class="lbt-head">M&amp;K TABLE PASS</div>
+            <div class="lbt-row"><span>DATE</span><strong id="lbtDate">Today</strong></div>
+            <div class="lbt-row"><span>TIME</span><strong id="lbtTime">7:30 PM</strong></div>
+            <div class="lbt-row"><span>ZONE</span><strong id="lbtZone">Window Booth</strong></div>
+            <div class="lbt-row"><span>GUESTS</span><strong id="lbtGuests">2 Guests</strong></div>
+            <div class="lbt-row"><span>GUEST</span><strong id="lbtName">Walk-in Guest</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.jpg" alt="Mustard &amp; Ketchup" class="footer-logo" />
+        <div>
+          <strong>MUSTARD &amp; KETCHUP (M&amp;K)</strong>
+          <p>Fast Food, Bold Flavour, Irresistible · Gulistan-e-Johar, Karachi</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>📞 0305-3610387</span>
+        <span>📸 @mustardandketchup.mk</span>
+        <span>🕒 Daily 12:00 PM – 02:00 AM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3D VENUE SEAT PICKER MODAL -->
+  <div class="modal-backdrop hidden" id="venue3dModal" role="dialog" aria-modal="true" aria-labelledby="modal3dTitle">
+    <div class="modal-3d-card">
+      <div class="modal-3d-header">
+        <div>
+          <span class="modal-eyebrow">INTERACTIVE 3D FLOOR PLAN</span>
+          <h3 id="modal3dTitle">PICK YOUR SEAT AT M&amp;K</h3>
+        </div>
+        <button type="button" id="close3dModalBtn" class="modal-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="venue-3d-stage">
+        <div class="venue-3d-floor" id="venue3dFloor">
+          <div class="floor-kitchen-wall">OPEN FRYER &amp; GRILL</div>
+          <button type="button" class="seat-3d-node active" data-zone="window" style="left:14%;top:28%;">
+            <span class="seat-cube"></span>
+            <strong>Window Booth</strong>
+            <small>2–4 Guests</small>
+          </button>
+          <button type="button" class="seat-3d-node" data-zone="counter" style="left:52%;top:22%;">
+            <span class="seat-cube"></span>
+            <strong>Kitchen Counter</strong>
+            <small>Front Row</small>
+          </button>
+          <button type="button" class="seat-3d-node" data-zone="lounge" style="left:34%;top:62%;">
+            <span class="seat-cube"></span>
+            <strong>Family Lounge</strong>
+            <small>4–8 Guests</small>
+          </button>
+          <button type="button" class="seat-3d-node" data-zone="patio" style="left:74%;top:60%;">
+            <span class="seat-cube"></span>
+            <strong>Johar Patio</strong>
+            <small>Outdoor</small>
+          </button>
+        </div>
+      </div>
+      <div class="modal-3d-footer">
+        <span id="modal3dSelection">Selected: <strong>Window Booth</strong></span>
+        <button type="button" id="confirm3dSeatBtn" class="btn-mustard-pill">USE THIS ZONE →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONLINE ORDER CART DRAWER -->
+  <div class="cart-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer hidden" id="cartDrawer" aria-label="Online Order Cart">
+    <div class="cart-header">
+      <div>
+        <span class="cart-eyebrow">ONLINE ORDER · 0305-3610387</span>
+        <h3>YOUR M&amp;K CART</h3>
+      </div>
+      <button type="button" id="closeCartBtn" class="modal-close-btn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartItemsList">
+      <p class="cart-empty">Your cart is empty. Add any dish or deal to order online via WhatsApp.</p>
+    </div>
+
+    <div class="cart-checkout">
+      <div class="cart-type-toggle">
+        <button type="button" class="cart-type-btn active" data-type="Delivery">DELIVERY</button>
+        <button type="button" class="cart-type-btn" data-type="Takeaway">TAKEAWAY</button>
+      </div>
+      <input type="text" id="cartName" placeholder="Your Name *" />
+      <input type="tel" id="cartPhone" placeholder="Phone Number (e.g. 0305-XXXXXXX) *" />
+      <input type="text" id="cartAddress" placeholder="Delivery Address (Gulistan-e-Johar, etc.) *" />
+      <input type="text" id="cartNotes" placeholder="Notes (e.g. extra garlic mayo dip)" />
+      <p id="cartError" class="booking-error"></p>
+
+      <div class="cart-total-row">
+        <span>ORDER TOTAL</span>
+        <strong id="cartTotalAmount">Rs. 0/-</strong>
+      </div>
+      <button type="button" id="whatsappCheckoutBtn" class="btn-whatsapp-full lg">
+        <span>SEND ORDER ON WHATSAPP</span>
+        <span class="pill-arrow">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
